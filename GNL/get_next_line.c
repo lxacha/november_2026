@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:46:17 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/17 13:51:07 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:34:06 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@ char	*manage_read(char *a, int fd)
 	ret = malloc(sizeof(char) * (BUFF_SIZE+1));
 	ret[BUFF_SIZE+1] = '\0';
 	read(fd , a, BUFF_SIZE);
-	init_lines(a ,head , NULL, NULL);
-	//printf("%s",head->phrase);
+	head = init_lines(a , NULL, NULL);
+	printf("\n%s\n",head->phrase);
 	
 	//while (char_contain_newline(a) == FALSE && n_read != 0 )
 	//{

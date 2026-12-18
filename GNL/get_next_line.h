@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:42 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/17 13:24:39 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:28:58 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ typedef struct	s_line
 void	get_next_line(int fd);
 int	char_contain_newline(char *a);
 char	*manage_read(char *a, int fd);
-void	init_lines(char *a, t_line *new_node, t_line *prev_line, t_line *next_line);
+t_line	*init_lines(char *a, t_line *prev_line, t_line *next_line);
 void	write_in(char *a, char *current);
 
 

@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:04:21 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/17 13:43:08 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:28:04 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,13 @@ t_line	*new_line(char *a)
 }
 
 
-void	init_lines(char *a, t_line *new_node, t_line *prev_line, t_line *next_line)
-{		
+t_line	*init_lines(char *a, t_line *prev_line, t_line *next_line)
+{
+	t_line	*new_node;
+
 	new_node = new_line(a);
 	new_node->prev = prev_line;
 	new_node->next = next_line;
 
+	return (new_node);
 }
-
