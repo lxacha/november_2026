@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:42 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/18 13:28:58 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/20 14:56:04 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,17 +31,24 @@
 
 typedef struct	s_line
 {
-	char	*phrase;
+	const char	*phrase;
 	int	contain_nl;
-	struct s_line	*prev;
-	struct s_line	*head;
-	struct s_line	*next;
+	const struct s_line	*prev;
+	const struct s_line	*head;
+	const struct s_line	*next;
 }	t_line;
 
+typedef struct	s_stack
+{
+	struct	s_line	**head;
+	struct	s_line	**tail;
+}	t_stack;
+
 void	get_next_line(int fd);
+t_stack	*init_stack(t_stack *stack);
 int	char_contain_newline(char *a);
 char	*manage_read(char *a, int fd);
-t_line	*init_lines(char *a, t_line *prev_line, t_line *next_line);
+t_line	*init_lines(char *a, t_line *prev_line, t_line *next_line, t_stack *stack);
 void	write_in(char *a, char *current);
 
 

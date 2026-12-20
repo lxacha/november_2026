@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:46:17 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/18 13:34:06 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/20 15:04:39 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,26 +38,43 @@ void	len_to_nl(char *a, int *to_nl)
 	}	 
 }
 
+void	attach_next_node(t_line *head, char *a, t_stack *stack)
+{
+	t_line	*new_node;
+
+	if (stack->tail)
+		new_node = init_lines(a, *stack->tail, NULL, stack);
+}
+//
+//void	tmp_print(t_stack *stack)
+//{
+//	while (stack->head)
+//	{
+//		printf("%s", (*stack->head)->phrase);
+//		*stack->head = (*stack->head)->next;
+//	}
+//}
+
 char	*manage_read(char *a, int fd)
 {
 	char	*ret;
-	//int	*to_nl;
-	//int	n_read;
 	t_line	*head;
+	t_stack	*stack;
+	int	state;
 
-	//*to_nl = 0;
-	//n_read = -1;
+	stack = init_stack(stack);
+	state = 0;
 	ret = malloc(sizeof(char) * (BUFF_SIZE+1));
 	ret[BUFF_SIZE+1] = '\0';
-	read(fd , a, BUFF_SIZE);
-	head = init_lines(a , NULL, NULL);
-	printf("\n%s\n",head->phrase);
-	
-	//while (char_contain_newline(a) == FALSE && n_read != 0 )
-	//{
-	//	read(fd , a, BUFF_SIZE);	
-	//
-	//}
+	state =	read(fd , a, BUFF_SIZE);
+	head = init_lines(a , NULL, NULL, stack);
+	//printf("\n%s\n",head->phrase);
+	if (state != 0)
+	{
+		state = read(fd , a, BUFF_SIZE);
+		attach_next_node(head, a, stack);
+	}	
+	//tmp_print(stack);
 	return (ret);	
 
 }
@@ -69,9 +86,4 @@ void	get_next_line(int fd)
 	phrase = malloc(sizeof(char) * (BUFF_SIZE+1));
 	phrase[BUFF_SIZE+1] = '\0';
 	manage_read(phrase, fd);
-//	read(fd, phrase, BUFF_SIZE);
-//	printf("%s",phrase);
-//	read(fd, phrase, BUFF_SIZE);
-//	printf("%s",phrase);
-//	free(phrase);
 }
