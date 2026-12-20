@@ -5,85 +5,40 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 11:46:17 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/20 15:04:39 by leolefeb         ###   ########.fr       */
+/*   Created: 2026/12/20 16:01:11 by leolefeb          #+#    #+#             */
+/*   Updated: 2026/12/20 16:54:27 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	char_contain_newline(char *a)
+void	manage_read(int fd, char *to_ret)
 {
-	int	i;
+	char	*current_read;
+	char	*saved;
 
-	i = 0;
-	while (a[i] != '\0')
-	{
-		if (a[i] == '\n')
-			return (TRUE);
-		i++;
-	}
-	return (FALSE);
-}
-
-void	len_to_nl(char *a, int *to_nl)
-{
-	int	i;
-
-	i = 0;
-	while (a[i] != '\n' || a[i] != '\0')
-	{
-		i++;
-		to_nl++;
-	}	 
-}
-
-void	attach_next_node(t_line *head, char *a, t_stack *stack)
-{
-	t_line	*new_node;
-
-	if (stack->tail)
-		new_node = init_lines(a, *stack->tail, NULL, stack);
-}
-//
-//void	tmp_print(t_stack *stack)
-//{
-//	while (stack->head)
-//	{
-//		printf("%s", (*stack->head)->phrase);
-//		*stack->head = (*stack->head)->next;
-//	}
-//}
-
-char	*manage_read(char *a, int fd)
-{
-	char	*ret;
-	t_line	*head;
-	t_stack	*stack;
-	int	state;
-
-	stack = init_stack(stack);
-	state = 0;
-	ret = malloc(sizeof(char) * (BUFF_SIZE+1));
-	ret[BUFF_SIZE+1] = '\0';
-	state =	read(fd , a, BUFF_SIZE);
-	head = init_lines(a , NULL, NULL, stack);
-	//printf("\n%s\n",head->phrase);
-	if (state != 0)
-	{
-		state = read(fd , a, BUFF_SIZE);
-		attach_next_node(head, a, stack);
-	}	
-	//tmp_print(stack);
-	return (ret);	
-
+	if (saved_qm(saved) == TRUE && contain_nl(saved) == TRUE)
+		extract_to_nl(fd, to_ret, saved);
+	else if (saved_qm(saved) == TRUE && contain_nl(saved) == FALSE && contain_nl(current_read) == TRUE)
+		cat_n_read(fd, to_ret, current_read, saved);
+	else if (saved_qm(saved) == TRUE && contain_nl(saved) == FALSE && contain_nl(current_read) == FALSE)
+		cat_n_read(fd, to_ret, current_read, saved);
+	else if (saved_qm(saved) == FALSE && contain_nl(saved) == FALSE && contain_nl(current_read) == FALSE)
+		save_n_read(fd, saved, current_read);
 }
 
 void	get_next_line(int fd)
 {
-	char	*phrase;
+	char	*to_ret;
+	int	state;
 
-	phrase = malloc(sizeof(char) * (BUFF_SIZE+1));
-	phrase[BUFF_SIZE+1] = '\0';
-	manage_read(phrase, fd);
+	state = 0;
+
+	state = manage_read(fd, to_ret);
+	if (state != ERROR)
+	{
+		while (state != NO_NL && state != ERROR)
+			state = manage_read(fd, to_ret);
+	}
+	return (to_ret);
 }

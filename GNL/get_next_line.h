@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:42 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/20 14:56:04 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:21:43 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,27 @@
 #include <stdlib.h>
 
 #ifndef TRUE
-#define TRUE 1 
+#define TRUE 10 
 #endif
 
 #ifndef FALSE
-#define FALSE 0
+#define FALSE 20 
+#endif
+
+#ifndef ERROR
+#define ERROR 1 
+#endif
+
+#ifndef NO_ERROR 
+#define NO_ERROR 0
+#endif
+
+#ifndef SAVED_BUFF 
+#define SAVED_BUFF 2
+#endif
+
+#ifndef NO_NL
+#define NO_NL 3
 #endif
 
 #ifndef BUFF_SIZE
@@ -33,23 +49,12 @@ typedef struct	s_line
 {
 	const char	*phrase;
 	int	contain_nl;
-	const struct s_line	*prev;
-	const struct s_line	*head;
-	const struct s_line	*next;
+	struct s_line	*prev;
+	struct s_line	*head;
+	struct s_line	*next;
 }	t_line;
 
-typedef struct	s_stack
-{
-	struct	s_line	**head;
-	struct	s_line	**tail;
-}	t_stack;
-
 void	get_next_line(int fd);
-t_stack	*init_stack(t_stack *stack);
-int	char_contain_newline(char *a);
-char	*manage_read(char *a, int fd);
-t_line	*init_lines(char *a, t_line *prev_line, t_line *next_line, t_stack *stack);
-void	write_in(char *a, char *current);
 
 
 #endif
