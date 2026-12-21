@@ -6,17 +6,11 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:42 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/20 16:21:43 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:04:47 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef GET_NEXT_LINE_H
-#define GET_NEXT_LINE_H
-#include <stdio.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <stdlib.h>
-
+/*
 #ifndef TRUE
 #define TRUE 10 
 #endif
@@ -40,21 +34,29 @@
 #ifndef NO_NL
 #define NO_NL 3
 #endif
+*/
 
-#ifndef BUFF_SIZE
-#define BUFF_SIZE 10
-#endif
+#ifndef GET_NEXT_LINE_H
+#define GET_NEXT_LINE_H
+#include <unistd.h>
+#include <stdlib.h>
+#include <fcntl.h>
+#include <stdio.h>
 
-typedef struct	s_line
-{
-	const char	*phrase;
-	int	contain_nl;
-	struct s_line	*prev;
-	struct s_line	*head;
-	struct s_line	*next;
-}	t_line;
+# ifndef SEP
+# define SEP '\n'
+# endif
 
-void	get_next_line(int fd);
+# ifndef BUFFER_SIZE
+# define BUFFER_SIZE 20
+# endif
 
+char	*get_next_line(int fd);
+char	*ft_strchr(char *str, int c);
+char	*ft_strjoin(char *s1, char const *s2);
+char	*free_all(char *s1, char *s2);
+char	*get_line(char *save);
+int	ft_strlen(const char *s);
+char	*ft_substr(char *s, int start ,int len);
 
 #endif
