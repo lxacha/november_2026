@@ -6,24 +6,11 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:18:45 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/21 14:32:45 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/21 22:05:01 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-int	ft_strlen(const char *s)
-{
-	int	i;
-
-	i = 0;
-	if (s == NULL)
-		return (0);
-	while (s[i] != '\0')
-		i++;
-	return (i);
-}
-
 
 char	*ft_strchr(char *s, int c)
 {
@@ -60,7 +47,6 @@ char	*ft_strcpy(char *dest, const char *src)
 	return (dest);
 }
 
-
 char	*ft_strjoin(char *s1, char const *s2)
 {
 	size_t	save_len;
@@ -79,27 +65,27 @@ char	*ft_strjoin(char *s1, char const *s2)
 	ft_strcpy(dest + save_len, s2);
 	free(s1);
 	return (dest);
-
 }
 
-
-char	*ft_substr(char *s, int start ,int len)
+char	*ft_substr(char *s, int start, int len)
 {
-	char	*ret;
-	int	i;
+	char		*ret;
+	int			i;
 
 	i = 0;
 	if (s == NULL || (ft_strlen(s) <= start))
 		return (NULL);
-	while (s[start+i] != '\0' && i != len)
+	while (s[start + i] != '\0' && i != len)
 		i++;
 	if (i == 0)
 		return (NULL);
-	ret = malloc(sizeof(char) * i+1);
+	ret = malloc(sizeof(char) * i + 1);
+	if (ret == NULL)
+		return (NULL);
 	i = 0;
-	while (s[start+i] != '\0' && i < len)
+	while (s[start + i] != '\0' && i < len)
 	{
-		ret[i] = s[start+i];
+		ret[i] = s[start + i];
 		i++;
 	}
 	ret[i] = '\0';
@@ -110,13 +96,13 @@ char	*get_line(char *save)
 {
 	char	*line;
 	char	*sep;
-	int	len;
+	int		len;
 
-	sep = ft_strchr(save ,SEP);
+	sep = ft_strchr(save, SEP);
 	if (sep != NULL)
 		len = sep - save + 1;
 	else
 		len = ft_strlen(save);
-	line = ft_substr(save, 0 , len);
+	line = ft_substr(save, 0, len);
 	return (line);
 }
