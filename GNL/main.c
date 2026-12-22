@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:46:42 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/21 22:20:29 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:41:19 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	main(int argc, char **argv)
 	int		fd;
 	int		i;
 
-	fd = open("test.txt", O_RDONLY);
+	fd = open("big_line_no_nl", O_RDONLY);
 	i = 0;
 	while (line != NULL || i == 0)
 	{
