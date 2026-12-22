@@ -6,22 +6,22 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:42 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/21 22:29:51 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:13:06 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
+# ifndef SEP
+#  define SEP '\n'
+# endif
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 # include <unistd.h>
 # include <stdlib.h>
 # include <fcntl.h>
 # include <stdio.h>
-# ifndef SEP
-# define SEP '\n'
-# endif
-# ifndef BUFFER_SIZE
-# define BUFFER_SIZE 20
-# endif
 
 char		*get_next_line(int fd);
 char		*ft_strchr(char *str, int c);

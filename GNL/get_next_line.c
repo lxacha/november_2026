@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 16:01:11 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/21 22:17:49 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:47:30 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,6 @@ char	*get_next_line(int fd)
 {
 	static char	*save;
 	char		*line;
-	int			rest;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
@@ -90,14 +89,11 @@ char	*get_next_line(int fd)
 		save = free_all(save, NULL);
 		return (NULL);
 	}
-	rest = 0;
 	if (save[ft_strlen(line)] != '\0')
-		rest = 1;
-	if (rest == 1)
 	{
 		save = update_save(save);
 		if (save == NULL)
-			free_all(line, NULL);
+			return (free_all(line, NULL));
 	}
 	else
 		save = free_all(save, NULL);
