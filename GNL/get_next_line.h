@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 11:19:42 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/22 18:40:32 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/22 19:06:51 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
 # endif
 # include <unistd.h>
 # include <stdlib.h>
-# include <fcntl.h>
 
 char		*get_next_line(int fd);
 char		*ft_strchr(char *str, int c);
